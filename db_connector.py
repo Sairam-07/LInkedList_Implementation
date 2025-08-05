@@ -2,8 +2,8 @@ import os
 import sqlite3
 
 # ✅ Use raw string to avoid \U issues in Windows paths
-songs_folder = r"C:\Users\HP\OneDrive\Desktop\LinkedList Project\songs"
-db_path = r"C:\Users\HP\OneDrive\Desktop\LinkedList Project\database.db"
+songs_folder = r"C:\Users\HP\OneDrive\Desktop\LinkedList_Project\songs"
+db_path = r"C:\Users\HP\OneDrive\Desktop\LinkedList_Project\database.db"
 
 
 # ✅ Create or connect to SQLite DB
