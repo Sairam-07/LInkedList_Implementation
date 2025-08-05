@@ -65,6 +65,32 @@ songs_list = SongLinkedList()
 for title, path in get_all_songs(db_path):
     songs_list.append(title, path)
 
+# === Shuffling the Songs ===
+def shuffle_songs():
+    import random
+    # Step 1: Get songs from DB again
+    songs = get_all_songs(db_path)
+
+    # Step 2: Shuffle
+    random.shuffle(songs)
+
+    # Step 3: Rebuild the linked list
+    global songs_list
+    songs_list = SongLinkedList()
+    for title, path in songs:
+        songs_list.append(title, path)
+
+    # Step 4: Update the listbox
+    listbox.delete(0, tk.END)  # Clear old items
+    for title in songs_list.get_all_titles():
+        listbox.insert(tk.END, title)
+
+    # Step 5: Select and play first song
+    songs_list.current = songs_list.head
+    listbox.select_set(0)
+    play_current()
+
+
 # === Tkinter GUI Setup ===
 root = tk.Tk()
 root.geometry("500x400")
@@ -75,7 +101,7 @@ listbox = tk.Listbox(root, width=60, height=10, font=("Arial", 12))
 for title in songs_list.get_all_titles():
     listbox.insert(tk.END, title)
 listbox.select_set(0)
-listbox.pack(pady=20)
+listbox.pack(pady=16)
 
 # === Sync listbox selection with current node ===
 def sync_listbox():
@@ -123,7 +149,7 @@ def play_selected():
         print("No song selected.")
 
 play_btn = tk.Button(root, text="▶️ Play", font=("Arial", 14), command=play_selected)
-play_btn.pack(pady=5)
+play_btn.pack(pady=2)
 
 # === Next Song Button ===
 def next_song():
@@ -132,7 +158,7 @@ def next_song():
     play_current()
 
 next_btn = tk.Button(root, text="⏭️ Next", font=("Arial", 14), command=next_song)
-next_btn.pack(pady=5)
+next_btn.pack(pady=2)
 
 # === Previous Song Button ===
 def prev_song():
@@ -141,7 +167,11 @@ def prev_song():
     play_current()
 
 prev_btn = tk.Button(root, text="⏮️ Prev", font=("Arial", 14), command=prev_song)
-prev_btn.pack(pady=5)
+prev_btn.pack(pady=2)
+
+
+shuffle_btn = tk.Button(root, text="⏭️ shuffle", font=("Arial", 14), command=shuffle_songs)
+shuffle_btn.pack(pady=2)
 
 # === Start the GUI loop ===
 root.mainloop()
